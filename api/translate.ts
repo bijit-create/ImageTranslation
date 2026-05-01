@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Type } from '@google/genai';
-import { getGeminiClient } from './_lib/gemini';
+import { getGeminiClient } from './_lib/gemini.js';
 
 export const config = {
   api: {
