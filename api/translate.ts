@@ -1,6 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Type } from '@google/genai';
-import { requireAccessToken } from './_lib/auth';
 import { getGeminiClient } from './_lib/gemini';
 
 export const config = {
@@ -14,7 +13,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
-  if (!requireAccessToken(req, res)) return;
 
   const { base64Image, mimeType, targetLanguage } = (req.body || {}) as {
     base64Image?: string;

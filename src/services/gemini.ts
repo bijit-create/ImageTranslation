@@ -1,5 +1,3 @@
-import { authHeaders, clearAccessToken } from './auth';
-
 export interface TranslationBox {
   id?: string;
   originalText: string;
@@ -21,18 +19,9 @@ export interface TranslationResponse {
 async function postJson<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(path, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...authHeaders(),
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-
-  if (res.status === 401) {
-    clearAccessToken();
-    window.location.reload();
-    throw new Error('Access token rejected. Please log in again.');
-  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
