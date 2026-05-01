@@ -1,0 +1,5 @@
+{
+  "name": "Remix: Anuvaad - Image Translator",
+  "description": "Translates English text in images to Hindi while preserving layout.",
+  "requestFramePermissions": []
+}
