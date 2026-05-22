@@ -18,6 +18,7 @@ export const SUPPORTED_LANGUAGES: Language[] = [
   { name: 'urdu', label: 'Urdu', native: 'اردو' },
   { name: 'assamese', label: 'Assamese', native: 'অসমীয়া' },
   { name: 'sanskrit', label: 'Sanskrit', native: 'संस्कृतम्' },
+  { name: 'english', label: 'English', native: 'English' },
 ];
 
 export const getLanguageByLabel = (label: string) => 
